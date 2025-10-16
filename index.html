@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خلية العلاقات | نادي البصمة</title>
+
+    <style>
+        /* الألوان الاحترافية: الأخضر الداكن (#004D40) والرمادي النظيف (#6C757D) */
+
+        /* ==================================== */
+        /* 1. التنسيقات العامة (General Styling) */
+        /* ==================================== */
+        body {
+            font-family: 'Tahoma', sans-serif; /* خط أكثر رسمية ونظافة */
+            background-color: #f4f7f9; /* خلفية هادئة جداً */
+            color: #343a40;
+            margin: 0;
+            padding: 0;
+            text-align: right;
+            direction: rtl; 
+            line-height: 1.6;
+        }
+
+        /* ==================================== */
+        /* 2. رأس الصفحة (Header) */
+        /* ==================================== */
+        header {
+            background-color: #004D40; /* أخضر داكن (احترافي) */
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+            margin-bottom: 30px;
+            position: relative; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-right: 120px; /* لترك مساحة للشعار على اليمين */
+        }
+        
+        /* تنسيق الشعار */
+        .club-logo {
+            width: 70px; 
+            height: 70px;
+            position: absolute; 
+            right: 30px; 
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 50%; /* إذا كان الشعار مربعاً، الدائرة تعطيه مظهر احترافي */
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        header h2 {
+            font-size: 1em;
+            font-weight: 400;
+            color: #d1e7dd;
+            margin-top: 5px;
+        }
+
+        /* ==================================== */
+        /* 3. أقسام المحتوى (Sections) */
+        /* ==================================== */
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 6px; /* حواف أقل استدارة */
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); /* ظل خفيف جداً */
+            border-right: 4px solid #004D40; /* شريط جانبي بلون النادي */
+        }
+
+        .section h2 {
+            color: #004D40;
+            border-bottom: 1px solid #e9ecef; /* خط فاصل خفيف */
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .section p {
+            font-size: 1em;
+            color: #495057;
+        }
+
+        .section ul {
+            list-style: none;
+            padding-right: 0;
+            margin-top: 10px;
+        }
+
+        .section ul li {
+            padding-right: 20px;
+            position: relative;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .section ul li::before {
+            content: "•"; /* نقاط احترافية بدلاً من الرموز */
+            position: absolute;
+            right: 0;
+            color: #004D40;
+            font-size: 1.5em;
+            line-height: 0.8;
+        }
+
+        /* ==================================== */
+        /* 4. فريق الإشراف (Administrative Team) */
+        /* ==================================== */
+        .administrative-team {
+            background-color: #e6e6e6; /* خلفية رمادية فاتحة جداً */
+            border-right: 4px solid #6c757d; /* شريط جانبي بلون رمادي */
+        }
+
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 20px;
+            justify-content: center;
+            text-align: center;
+            padding-top: 10px;
+        }
+
+        .team-member {
+            flex: 1 1 calc(25% - 20px);
+            min-width: 170px;
+            background-color: white;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            border-bottom: 3px solid #ced4da;
+        }
+
+        .member-highlight {
+            border-bottom: 3px solid #dc3545; /* تركيز على المسؤولة بلون مختلف */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); 
+            order: -1; 
+        }
+
+        .team-member:hover {
+            transform: translateY(-3px); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .member-photo {
+            width: 100px; /* حجم أصغر وأكثر تناسباً */
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 8px;
+            border: 3px solid #adb5bd; /* إطار رمادي هادئ */
+        }
+
+        .member-highlight .member-photo {
+            border: 3px solid #dc3545; /* إطار أحمر لمسؤولة العلاقات */
+        }
+
+        .team-member h3 {
+            margin: 5px 0 2px 0;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+        
+        .team-member h3 a {
+            text-decoration: none;
+            color: #343a40; /* لون نص احترافي */
+        }
+
+        .role {
+            color: #6c757d;
+            font-size: 0.85em;
+            font-weight: 400;
+        }
+
+        .member-highlight .role {
+            color: #dc3545;
+            font-weight: 700;
+        }
+
+        .contact-link {
+            display: block;
+            margin-top: 8px;
+            padding: 5px;
+            background-color: #e1306c; 
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 0.75em;
+            font-weight: 500;
+        }
+
+        /* ==================================== */
+        /* 5. زر التسجيل (Registration Button) */
+        /* ==================================== */
+        .registration {
+            text-align: center;
+        }
+        .register-button {
+            display: inline-block; /* تغيير إلى inline-block للتمركز */
+            width: auto;
+            max-width: 350px;
+            margin: 20px auto 10px auto;
+            background-color: #004D40; /* لون النادي الأساسي */
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 4px; 
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .register-button:hover {
+            background-color: #00332b; 
+        }
+
+        /* ==================================== */
+        /* 6. التذييل (Footer) */
+        /* ==================================== */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #343a40; 
+            color: #adb5bd;
+            font-size: 0.8em;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="images/logo_ensb_basma.png" alt="شعار نادي البصمة" class="club-logo">
+        <div>
+            <h1>خلية العلاقات العامة والتواصل</h1>
+            <h2>نادي البصمة الجامعي</h2>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <h2>الرسالة</h2>
+            <p><strong>بناء الجسور وتعزيز الصورة.</strong> نعمل كنقطة اتصال محورية لربط الإدارة، الأعضاء، طلاب الجامعة، والشركاء الخارجيين، لضمان انتشار رسالة النادي وتوثيق إنجازاته.</p>
+        </section>
+
+        <section class="section">
+            <h2>المهام الأساسية</h2>
+            <ul>
+                <li>إدارة الهوية البصرية والتواجد الإعلامي للنادي.</li>
+                <li>تأسيس وتطوير الشراكات الداخلية والخارجية.</li>
+                <li>تغطية الأحداث والفعاليات ونشرها احترافياً.</li>
+                <li>تسهيل التواصل الفعال بين جميع أطراف النادي.</li>
+            </ul>
+        </section>
+
+        <section class="section administrative-team">
+            <h2>فريق الإشراف والتنفيذ</h2>
+            <div class="team-grid">
+                
+                <div class="team-member member-highlight">
+                    <img src="images/mona_alaoui.jpg" alt="صورة لعليوي منى سيرين" class="member-photo">
+                    <h3 class="highlight-name">
+                        <a href="https://www.instagram.com/mounxa?igsh=NXptdGVpMWRsMnpi" target="_blank">
+                            لعليوي منى سيرين
+                        </a>
+                    </h3>
+                    <p class="role">مسؤولة العلاقات</p>
+                    <a href="https://www.instagram.com/mounxa?igsh=NXptdGVpMWRsMnpi" target="_blank" class="contact-link">صفحة الإنستغرام</a>
+                </div>
+
+                <div class="team-member">
+                    <img src="images/moath_chaker.jpg" alt="صورة الشيكر معاذ" class="member-photo">
+                    <h3>الشيكر معاذ</h3>
+                    <p class="role">رئيس النادي</p>
+                </div>
+
+                <div class="team-member">
+                    <img src="images/ali_hakimi.jpg" alt="صورة حاكمي علي" class="member-photo">
+                    <h3>حاكمي علي</h3>
+                    <p class="role">نائب الرئيس</p>
+                </div>
+                
+                <div class="team-member">
+                    <img src="images/soufiane_bassasi.jpg" alt="صورة بساسي سفيان" class="member-photo">
+                    <h3>بساسي سفيان</h3>
+                    <p class="role">الأمين العام</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="registration">
+            <h2>انضم لفريقنا</h2>
+            <p>هل تمتلك مهارات في التواصل وبناء العلاقات؟ انضم لخلية العلاقات وصنع الفرق.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScAKSBKJ-Z7xi2FFZk_iinxMvHDqInZ7bT9ngPQWVddMjc1iQ/viewform?usp=header" target="_blank" class="register-button" onclick="return confirmRegistration(event)">
+                سجّل للإنضمام الآن
+            </a>
+        </section>
+
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 نادي البصمة. كل الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        function confirmRegistration(event) {
+            alert("جار تحويلك إلى نموذج التسجيل الخاص بخلية العلاقات. ننتظر انضمامك!");
+            return true; 
+        }
+    </script>
+</body>
+</html>
